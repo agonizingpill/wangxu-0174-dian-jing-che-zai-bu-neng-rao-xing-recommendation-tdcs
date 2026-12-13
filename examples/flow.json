@@ -1,0 +1,154 @@
+[
+  {
+    "action": "locate",
+    "body": {
+      "station": "东口",
+      "corridor": "G2",
+      "km": 30,
+      "detour": 1,
+      "plugs": [
+        "GB"
+      ],
+      "sockets": 8,
+      "kw": 120,
+      "online": true
+    },
+    "expect": {
+      "kw": 120
+    }
+  },
+  {
+    "action": "decode",
+    "body": {
+      "station": "东口",
+      "tick": 10,
+      "protocol": "v2",
+      "payload": {
+        "occupied": 6,
+        "watts": 60000,
+        "queue": 0
+      }
+    },
+    "expect": {
+      "power": 60,
+      "free": 2
+    }
+  },
+  {
+    "action": "travel",
+    "body": {
+      "journey": "J",
+      "corridor": "G2",
+      "km": 20,
+      "reachable": 43,
+      "plug": "GB",
+      "kwh": 30,
+      "budget": 60
+    },
+    "expect": {
+      "kwh": 30
+    }
+  },
+  {
+    "action": "guide",
+    "body": {
+      "guide_id": "H",
+      "journey": "J",
+      "tick": 11
+    },
+    "expect": {
+      "choices": [
+        "东口"
+      ]
+    }
+  },
+  {
+    "action": "navigate",
+    "body": {
+      "route_id": "R",
+      "guide_id": "H",
+      "station": "东口",
+      "tick": 12
+    },
+    "expect": {
+      "minutes": 42
+    }
+  },
+  {
+    "action": "decode",
+    "body": {
+      "station": "东口",
+      "tick": 8,
+      "protocol": "v1",
+      "payload": {}
+    },
+    "error": "old_packet"
+  },
+  {
+    "action": "decode",
+    "body": {
+      "station": "东口",
+      "tick": 13,
+      "protocol": "v1",
+      "payload": {
+        "kw": "?"
+      }
+    },
+    "expect": {
+      "usable": false
+    }
+  },
+  {
+    "action": "navigate",
+    "body": {
+      "route_id": "S",
+      "guide_id": "H",
+      "station": "东口",
+      "tick": 13
+    },
+    "error": "refresh_guide"
+  },
+  {
+    "action": "guide",
+    "body": {
+      "guide_id": "H",
+      "journey": "J",
+      "tick": 13
+    },
+    "expect": {
+      "choices": [],
+      "reserves": [
+        "东口"
+      ]
+    }
+  },
+  {
+    "action": "decode",
+    "body": {
+      "station": "东口",
+      "tick": 14,
+      "protocol": "v1",
+      "payload": {
+        "vacant": 1,
+        "kw": 120,
+        "waiting": 0
+      }
+    },
+    "expect": {
+      "usable": true
+    }
+  },
+  {
+    "action": "guide",
+    "body": {
+      "guide_id": "H",
+      "journey": "J",
+      "tick": 14
+    },
+    "expect": {
+      "eta": {
+        "东口": 27
+      }
+    }
+  }
+]
